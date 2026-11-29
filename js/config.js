@@ -52,3 +52,14 @@ PRODUTO.ancoras={
 };
 /* realismoMaximo: true aplica leve perspectiva/cisalhamento na logo para imitar a curvatura do peito. Padrão: desligado. */
 PRODUTO.opcoes={realismoMaximo:false};
+/* ===== TEXTOS DA FAIXA ANIMADA (logo abaixo do topo) ===== */
+const FAIXA=["100% Algodão","Atacado","Logo Personalizada","Frete Brasil",PRODUTO.cores.length+" Cores","Mínimo "+PRODUTO.min+" peças"];
+
+/* ===== NÚMEROS EM DESTAQUE (contadores animados) =====
+   Hoje mostram fatos do próprio catálogo. Quando tiver números reais (clientes atendidos,
+   peças entregues...), troque aqui. Ex.: {n:500,s:"+",l:"clientes atendidos"}  (s = sufixo) */
+const NUMEROS=[
+ {n:PRODUTO.cores.length,s:"",l:"cores no catálogo"},
+ {n:PRODUTO.min,s:"",l:"peças de pedido mínimo"},
+ {n:100,s:"%",l:"algodão"},
+ {n:Math.max(...PRODUTO.descontos.map(d=>d.pct)),s:"%",l:"de desconto no volume"}];

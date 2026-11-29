@@ -1,69 +1,76 @@
-# WFCUSTOM – loja de camisetas no atacado
+# WFCUSTOM – loja de camisetas no atacado (v20 · "estúdio 3D")
 
-Site estático (HTML, CSS e JavaScript puros). Não precisa de servidor nem de instalação.
+Site estático (HTML, CSS e JavaScript puros). Não precisa de servidor, banco de dados nem instalação.
+O pedido é montado no site e finalizado pelo WhatsApp.
+
+## O que o site faz
+- **Camisa 3D realista** no topo e no configurador: gira com o dedo/mouse (ou setas do teclado), tem inércia, o tecido balança, mostra costuras, ribana da gola, barra dobrada e textura de malha. A cor muda com transição suave.
+- **Sua logo na camisa 3D**: o cliente envia PNG, SVG ou JPG (até 2 MB) ou **arrasta o arquivo** para a prévia. Fundo branco/liso é removido sozinho. Dá para ajustar o tamanho da logo e ver frente, costas e de perto (lupa).
+- **Modelo Feminina** muda o corte da camisa 3D (cintura marcada e corpo um pouco mais curto).
+- **Catálogo com as 18 cores renderizadas em 3D**; tocar numa cor já leva ao configurador com ela.
+- **Grade de tamanhos**: quantidades de P, M e G de uma vez, com atalhos "+5 em cada", "+10 em cada" e "Completar o mínimo".
+- **Carrinho agrupado por cor/modelo/personalização**, com edição de cada tamanho sem a página pular, remover com "Desfazer" e barra de progresso até o mínimo e as faixas de desconto.
+- **Checkout** com CEP que preenche o endereço sozinho (ViaCEP), rascunho guardado enquanto a aba está aberta, forma de pagamento preferida e data em que precisa receber.
+- **Mensagem do WhatsApp** com código do pedido (ex.: `WF-K3J9QZ`), itens agrupados por tamanho, descontos e frete. Depois de enviar, aparecem os botões "Abrir WhatsApp de novo" e "Copiar mensagem".
+- Animações: títulos que sobem, faixa dupla animada, contadores, cartões com inclinação 3D, botões magnéticos, peça "voando" para o carrinho e confete ao atingir o mínimo.
+- **Acessível e leve**: com "reduzir movimento" ativado no aparelho, tudo fica parado. Aparelhos sem WebGL veem a camisa em 2D. A camisa 3D só é desenhada quando está na tela, e a malha 3D é calculada em segundo plano (Web Worker).
 
 ## Arquivos
-- `index.html` – estrutura, SEO e metadados
-- `css/style.css` – todo o visual (cores, modo escuro, responsivo)
-- `js/config.js` – **o que você edita**: WhatsApp, preços, mínimo, tamanhos, cores e fotos
-- `js/app.js` – lógica (configurador, carrinho, checkout, mensagem do WhatsApp)
+- `index.html` – estrutura, SEO e metadados (inclui a imagem de compartilhamento).
+- `css/style.css` – todo o visual. Organizado em seções numeradas (1 tokens … 21 ajustes de celular).
+- `js/config.js` – **o que você edita**: WhatsApp, Instagram, preços, mínimo, cores, fotos, destaques, medidas, descontos, faixa e números.
+- `js/app.js` – lógica (configurador, carrinho, checkout, WhatsApp, recorte da logo, animações).
+- `js/shirt3d.js` – motor da camisa 3D (WebGL2, feito do zero para este site).
+- `js/vendor/delaunator.min.js` – biblioteca pequena (licença ISC) usada pelo motor 3D para montar a malha.
+- `img/og.jpg` – imagem que aparece quando o link é compartilhado no WhatsApp/Instagram.
 
 ## Publicar no GitHub Pages
-1. Crie um repositório e envie estes arquivos mantendo as pastas `css/` e `js/`.
+1. Envie todos os arquivos mantendo as pastas `css/`, `js/` (com `js/vendor/`) e `img/`.
 2. Em **Settings → Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`.
 3. O site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPO/` em alguns minutos.
-
-## Editar preços e regras (`js/config.js`)
-- Preços por peça em `personalizacoes`: sem logo R$ 22, logo na frente R$ 30, frente e costas R$ 36.
-- Pedido mínimo: `min: 30` (soma de todas as cores, tamanhos e modelos).
-- Instagram: `instagram` (usuário sem @, hoje `wfcustomm`). Aparece no menu dos 3 pontinhos, no rodapé e no SEO.
-- Tabela de medidas: bloco `MEDIDAS` (números em cm; aparece no site e no menu).
-- WhatsApp: `whats` (55 + DDD + número). Frete: `frete: null` mostra "Frete a combinar".
-- Depois de mudar preços, atualize também `lowPrice`/`highPrice` no bloco JSON-LD do `index.html` (só afeta o Google).
-
-## Trocar as fotos (ImgBB)
-1. Envie a foto em imgbb.com e copie o **link direto** (`https://i.ibb.co/...`).
-2. Cole em `js/config.js`: no campo `foto` de uma cor (aparece quando o cliente escolhe a cor) ou em `fotos` (galeria que amplia ao clicar).
-Sem link, o site mostra a ilustração da camiseta na cor escolhida.
+4. **Imagem de compartilhamento**: no `index.html`, a linha `og:image` aponta para `https://wendell544.github.io/Wfcustomize/img/og.jpg`. Se o endereço do site for outro (ou domínio próprio), troque por `https://SEU-ENDERECO/img/og.jpg`.
 
 ## Testar no computador
-Abra o `index.html` no navegador, ou rode `python3 -m http.server` na pasta e acesse `http://localhost:8000`.
+Rode `python3 -m http.server` na pasta e acesse `http://localhost:8000`. (Abrir o `index.html` direto também funciona, mas a malha 3D é calculada na página em vez de em segundo plano.)
+Se o navegador mostrar a versão antiga, use Ctrl+F5. O `?v=20` no `index.html` já força o carregamento novo; aumente esse número quando mudar arquivos.
+
+## Editar (`js/config.js`)
+- **Preços por peça** em `personalizacoes` (hoje: sem logo R$ 22, logo no peito R$ 30, frente e costas R$ 36). Depois de mudar preços, atualize também `lowPrice`/`highPrice` no bloco JSON-LD do `index.html` (só afeta o Google).
+- **Pedido mínimo**: `min: 15` (soma de todas as cores, tamanhos e modelos).
+- **Descontos por volume**: `PRODUTO.descontos` (sobre o total do pedido). Aparecem na escada de descontos, no carrinho e na mensagem.
+- **WhatsApp**: `whats` (55 + DDD + número). **Instagram**: `instagram` (sem @). **Frete**: `frete: null` mostra "A combinar"; ou um número, ex.: `25`.
+- **Cores**: `{nome:"Preta",hex:"#161616",foto:"",fotoCostas:""}`. A camisa 3D usa o `hex`. Nomes com "mescla" ganham o efeito mesclado; para forçar em outra cor, adicione `textura:"mescla"`.
+- **Destaques** (4 cartões "Por que WFCUSTOM"): `titulo`, `texto` e `foto`. Sem foto, o site usa uma imagem 3D gerada na hora.
+- **Faixa animada**: `FAIXA` (lista de textos).
+- **Números em destaque**: `NUMEROS`. Hoje mostram fatos do catálogo (cores, mínimo, algodão, desconto máximo). Quando tiver números reais (clientes, peças entregues), troque ali — use só números verdadeiros.
+- **Tabela de medidas**: `MEDIDAS` (cm). Aparece na seção de medidas, no desenho interativo e em cada tamanho do configurador.
+- **Depoimentos**: `DEPOIMENTOS` (vazio = a seção não aparece). Ex.: `{nome:"Ana",empresa:"Loja X",cidade:"João Pessoa",texto:"..."}`.
+
+## Fotos reais (opcional)
+1. Envie a foto no imgbb.com (ou na pasta `img/`) e copie o **link direto**.
+2. `heroFoto` troca a camisa 3D do topo por uma foto. `fotos:[...]` cria a galeria "Fotos reais" (amplia ao tocar).
+3. Em cada cor, `foto` (frente) e `fotoCostas` (costas) fazem aparecer o botão **Foto** na prévia, com a logo do cliente posicionada sobre a foto.
+Dica: fotos quadradas, fundo liso, até 400 KB. No GitHub Pages maiúsculas e minúsculas importam: `Foto-01.JPG` não é `foto-01.jpg`.
+
+## Posição da logo
+`PRODUTO.ancoras` guarda a posição da logo em frações da camisa (`cx`, `cy` = centro; `w`, `h` = tamanho; `rot` = giro em graus). Vale para a camisa 3D, para a 2D e para as fotos. Ajuste em passos de 0,01 e recarregue.
+
+## Como a camisa 3D é feita (resumo técnico)
+Não há modelo 3D baixado: a camisa nasce do molde (frente e costas, em centímetros), é "inflada" como uma membrana (equação de Poisson por elementos finitos), recebe dobras de caimento, vincos de embalagem, ribana e barras dobradas. O shader imita algodão (luz difusa suave + brilho aveludado "sheen"), com mapa de malha, pespontos e a estampa aplicada no próprio tecido. Tudo em `js/shirt3d.js`.
+
+## Privacidade
+- Os dados do checkout vão só na mensagem do WhatsApp; o rascunho fica no navegador apenas enquanto a aba está aberta.
+- O CEP é consultado no serviço público ViaCEP para preencher o endereço.
+- A logo é processada no aparelho do cliente e não é enviada nem salva pelo site.
+
+## Testes recomendados (após cada atualização)
+- Celular (iPhone SE e um Android): girar a camisa com o dedo e rolar a página por cima dela (rolagem vertical continua funcionando).
+- Logos: PNG transparente, SVG, JPG com fundo branco (recorta) e JPG com foto de fundo (avisa e mantém).
+- Trocar Preta, Branca e Cinza mescla; Masculina/Feminina; Frente/Costas/lupa.
+- Carrinho (+/−, remover e desfazer), checkout com CEP e a mensagem do WhatsApp.
+- "Reduzir movimento" ligado no sistema e um navegador sem WebGL (camisa 2D).
 
 ## O que o site não faz
 - Não tem painel com login: a edição é feita no `js/config.js`.
-- Não guarda pedidos: eles existem só na conversa do WhatsApp.
-- A logo que aparece nas camisetas é um exemplo; a arte do cliente vem pelo WhatsApp.
-
-## Realismo do SVG — como funciona
-Cores sem foto usam a camiseta desenhada em 11 camadas fixas: sombra de contato, silhueta, luz principal, oclusão nas axilas e no decote, 6 dobras, textura de malha (só no corpo), ribana canelada, costuras, etiqueta (costas), logo e vinheta. Nada é aleatório. O desenho de cada cor/lado fica em cache (20 itens) e muda no tema escuro (sombra e luz mais fortes). Para ver a diferença, compare Preta e Branca.
-
-## Posição da logo e calibração
-`PRODUTO.ancoras` (em `js/config.js`) guarda a posição da logo em frações da camisa (não da imagem), então vale para a ilustração e para qualquer foto. Nas fotos, o site acha a camisa sozinho (fundo liso) e, se não conseguir, usa a foto inteira. Para calibrar: abra a prévia, ajuste `cx`/`cy` (centro) e `w`/`h` (tamanho) em passos de 0,01, salve e recarregue. O calibrador com arraste ainda não foi implementado.
-
-## Cortador de fundo — quando funciona e quando recusa
-SVG e PNG/WebP com transparência entram direto. JPEG, WebP e PNG opaco passam pelo cortador (roda em Worker): ele lê a cor das bordas, remove o fundo uniforme (branco, cinza, cor lisa, sombra suave) e suaviza a borda sem halo. Se a borda não tiver um fundo dominante, ele recusa e mantém a imagem original com o aviso "use PNG ou SVG com fundo transparente".
-
-## Testes de validação (rode após cada atualização)
-- iPhone SE (DevTools): enviar JPEG de 1,5 MB; a página não pode mexer nem dar zoom.
-- Logos: PNG transparente, SVG, JPEG com fundo branco (corta) e JPEG com foto de fundo (recusa).
-- Trocar Preta e Branca, tema claro e escuro, e conferir carrinho, checkout e mensagem do WhatsApp.
-- Lighthouse (Performance, Acessibilidade) e Memory (50 uploads seguidos).
-
-## AVISO: como trocar as fotos
-Abra `js/config.js` e preencha:
-1. `heroFoto:"img/hero.jpg"` – foto grande do topo. Vazio = ilustração da camiseta.
-2. `fotos:["img/foto-01.jpg","img/foto-02.jpg","img/foto-03.jpg"]` – galeria "Fotos reais". A seção aparece sozinha quando há pelo menos uma foto e cada foto amplia ao clicar.
-3. Em cada cor, `foto:` (frente) e `fotoCostas:` (costas). Ex.: `{nome:"Preta",hex:"#161616",foto:"img/preta-frente.jpg",fotoCostas:"img/preta-costas.jpg"}`
-
-Crie a pasta `img/` ao lado do `index.html` e envie a pasta ao GitHub junto com `css/` e `js/` (ou use links diretos do ImgBB, `https://i.ibb.co/...`). Dica: fotos quadradas, fundo liso, até 400 KB. No GitHub Pages maiúsculas e minúsculas importam: `Foto-01.JPG` não é `foto-01.jpg`.
-
-## V10 – upgrade visual
-A lógica (carrinho, checkout, WhatsApp, medidas, upload de logo, rotas e reveal) não foi alterada.
-- Topo: grade sutil com máscara radial, orb rosa flutuante, "marca" em gradiente rosa→violeta, imagem com brilho pulsante e chips flutuando.
-- Faixa marquee logo abaixo do topo e seção `#stats` com contadores (500+, 98%, 24h, 100%). As duas vêm de `v10Band()` no `js/app.js`, chamada em `viewHome()` logo depois do topo.
-- Botões em gradiente com brilho deslizante, cards `.pc` com elevação e sombra violeta, borda animada no card em destaque, `.tag` e selo do carrinho em gradiente, botão do WhatsApp pulsando, lupa na galeria, cabeçalho em vidro escuro e rodapé em degradê.
-- Todo o CSS novo fica no bloco `/* ===== V10 ===== */` no fim de `css/style.css`. Com `prefers-reduced-motion` tudo para: a faixa vira texto estático e os contadores mostram o valor final.
-
-Para editar: textos da faixa em `V10_FAIXA` e números/rótulos em `V10_STATS` (bloco V10 do `js/app.js`). Os números de clientes, satisfação e prazo são exemplos: confirme que são verdadeiros antes de publicar.
-Para desfazer: apague o bloco V10 do CSS e do `app.js` e tire `${v10Band()}` de `viewHome()`.
-Se o navegador mostrar a versão antiga, use Ctrl+F5. O `?v=10` no `index.html` já força o carregamento novo.
+- Não guarda pedidos nem processa pagamentos: o pedido existe só na conversa do WhatsApp.
+- A logo de exemplo ("LOGO") é ilustrativa; a arte do cliente vem pelo WhatsApp.
